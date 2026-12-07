@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cẩm Nang Số DA01 | Lọc Tin Chuẩn – Phản Biện Chất Trên Mạng Xã Hội</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Font Inter hỗ trợ tiếng Việt sắc nét -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tải Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#163A5F',
+                            900: '#0F2942',
+                            950: '#091A2B',
+                        },
+                        academic: {
+                            50: '#EFF6FF',
+                            100: '#DBEAFE',
+                            600: '#2563EB',
+                            700: '#1D4ED8',
+                            800: '#1E40AF',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#F8FAFC] text-slate-800 font-sans antialiased selection:bg-[#1D4ED8] selection:text-white">
+
+    <!-- 1. THANH ĐIỀU HƯỚNG CỐ ĐỊNH (STICKY NAVIGATION BAR) + THANH TIẾN ĐỘ ĐỌC -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-xs">
+        <!-- Thanh tiến độ đọc trang -->
+        <div class="w-full h-1 bg-slate-100">
+            <div id="readingProgressBar" class="h-full bg-gradient-to-r from-[#0F2942] via-[#1D4ED8] to-sky-500 transition-all duration-150" style="width: 0%"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo / Định danh học phần -->
+                <a href="#tong-quan" class="flex items-center gap-3 group shrink-0">
+                    <div class="w-9 h-9 rounded-xl bg-[#0F2942] text-white flex items-center justify-center shadow-sm group-hover:bg-[#1D4ED8] transition-colors">
+                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-[#0F2942] text-sm sm:text-base block leading-none">Cẩm Nang Số DA01</span>
+                        <span class="text-[11px] text-slate-500 font-medium block mt-1">TE1101 • UTEHY</span>
+                    </div>
+                </a>
+
+                <!-- Menu điều hướng Desktop -->
+                <nav aria-label="Điều hướng chính" class="hidden lg:flex items-center gap-1">
+                    <a href="#tong-quan" data-nav="tong-quan" class="nav-link px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-[#1D4ED8] hover:bg-blue-50/80 transition-colors">
+                        Tổng quan
+                    </a>
+                    <a href="#sift" data-nav="sift" class="nav-link px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-[#1D4ED8] hover:bg-blue-50/80 transition-colors">
+                        1. Kiểm chứng S-I-F-T
+                    </a>
+                    <a href="#checklist" data-nav="checklist" class="nav-link px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-[#1D4ED8] hover:bg-blue-50/80 transition-colors">
+                        2. Nhận diện Tin giả & Ngụy biện
+                    </a>
+                    <a href="#nguyen-tac-4t" data-nav="nguyen-tac-4t" class="nav-link px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-[#1D4ED8] hover:bg-blue-50/80 transition-colors">
+                        3. Phản biện 4T & Mẫu câu
+                    </a>
+                    <a href="#tinh-huong" data-nav="tinh-huong" class="nav-link px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-[#1D4ED8] hover:bg-blue-50/80 transition-colors">
+                        4. Tình huống thực tế
+                    </a>
+                </nav>
+
+                <!-- Nút tra cứu nhanh & Toggle Mobile -->
+                <div class="flex items-center gap-2">
+                    <a href="#checklist" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white text-xs font-semibold shadow-xs transition-all">
+                        <i data-lucide="scan-search" class="w-4 h-4"></i>
+                        <span>Tra cứu nhanh</span>
+                    </a>
+                    <button id="mobileMenuBtn" type="button" aria-label="Mở danh mục" class="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile thả xuống -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <a href="#tong-quan" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#1D4ED8]">Tổng quan dự án DA01</a>
+            <a href="#sift" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#1D4ED8]">1. Quy trình kiểm chứng S-I-F-T</a>
+            <a href="#checklist" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#1D4ED8]">2. Nhận diện Tin giả & Ngụy biện</a>
+            <a href="#nguyen-tac-4t" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#1D4ED8]">3. Phản biện 4T & Mẫu câu</a>
+            <a href="#tinh-huong" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-[#1D4ED8]">4. Tình huống thực tế</a>
+        </div>
+    </header>
+
+    <!-- 2. PHẦN HERO (TỔNG QUAN DỰ ÁN) -->
+    <section id="tong-quan" class="scroll-mt-16 bg-gradient-to-br from-[#0F2942] via-[#133557] to-[#1D4ED8] text-white py-14 sm:py-20 border-b border-slate-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- Nhãn định danh học phần -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-blue-100 text-xs font-medium mb-6">
+                <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+                <span>Dự án DA01 • Học phần: Tư duy và kỹ năng hợp tác chuyên nghiệp (TE1101)</span>
+            </div>
+
+            <!-- Tiêu đề cấp 1 (H1) -->
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-4">
+                Lọc Tin Chuẩn – Phản Biện Chất<br class="hidden sm:inline"> Trên Mạng Xã Hội
+            </h1>
+
+            <!-- Mục tiêu cốt lõi -->
+            <p class="max-w-2xl mx-auto text-blue-100/90 text-sm sm:text-base lg:text-lg leading-relaxed mb-8">
+                Hệ thống công cụ tra cứu trực quan giúp sinh viên kiểm chứng độ xác thực của thông tin trong <strong class="text-white font-semibold">60 giây</strong>, nhận diện lỗi lập luận ngụy biện và ứng xử phản biện văn minh, có dẫn chứng trên không gian số.
+            </p>
+
+            <!-- Nút điều hướng hành động -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-12">
+                <a href="#sift" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white text-[#0F2942] hover:bg-blue-50 font-bold text-sm shadow-sm transition-all">
+                    <i data-lucide="play-circle" class="w-4 h-4 text-[#1D4ED8]"></i>
+                    <span>Bắt đầu kiểm chứng S-I-F-T</span>
+                </a>
+                <a href="#nguyen-tac-4t" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm transition-all">
+                    <i data-lucide="book-open-check" class="w-4 h-4"></i>
+                    <span>Tra cứu mẫu câu phản biện 4T</span>
+                </a>
+            </div>
+
+            <!-- 3 Chỉ số / Giá trị cốt lõi -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto text-left">
+                <div class="bg-white/10 backdrop-blur-xs border border-white/15 rounded-2xl p-4 flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-sky-400/20 text-sky-300 flex items-center justify-center shrink-0 font-extrabold text-base">
+                        60s
+                    </div>
+                    <div>
+                        <div class="font-bold text-white text-sm">Kiểm chứng 60s</div>
+                        <div class="text-xs text-blue-100/80 mt-0.5">Quy trình 4 bước S-I-F-T chuẩn hóa</div>
+                    </div>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-xs border border-white/15 rounded-2xl p-4 flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center shrink-0 font-extrabold text-base">
+                        05
+                    </div>
+                    <div>
+                        <div class="font-bold text-white text-sm">5 Dấu hiệu tin giả</div>
+                        <div class="text-xs text-blue-100/80 mt-0.5">Checklist chẩn đoán & 5 lỗi ngụy biện</div>
+                    </div>
+                </div>
+
+                <div class="bg-white/10 backdrop-blur-xs border border-white/15 rounded-2xl p-4 flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-400/20 text-emerald-300 flex items-center justify-center shrink-0 font-extrabold text-base">
+                        4T
+                    </div>
+                    <div>
+                        <div class="font-bold text-white text-sm">Nguyên tắc 4T</div>
+                        <div class="text-xs text-blue-100/80 mt-0.5">Kho mẫu câu phản biện xây dựng</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NỘI DUNG CHÍNH (4 PHẦN KHOA HỌC) -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-20">
+
+        <!-- 3. PHẦN 1: QUY TRÌNH KIỂM CHỨNG THÔNG TIN 4 BƯỚC (S-I-F-T) -->
+        <section id="sift" class="scroll-mt-24">
+            <!-- Header mục -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-slate-200 mb-8">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-[#1D4ED8] block mb-1">Phần 01 • Phương pháp luận sàng lọc</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F2942]">Quy Trình Kiểm Chứng 4 Bước (S-I-F-T)</h2>
+                </div>
+                <p class="text-sm text-slate-600 max-w-md">
+                    Bấm vào từng bước trên thanh tiến trình để xem mục tiêu, câu hỏi tự kiểm tra, hành động cụ thể và ví dụ áp dụng.
+                </p>
+            </div>
+
+            <!-- Thanh Stepper / Timeline ngang -->
+            <div class="relative mb-6">
+                <!-- Đường nối ngang trên màn hình lớn -->
+                <div class="hidden md:block absolute top-1/2 left-8 right-8 h-0.5 bg-slate-200 -translate-y-1/2 z-0"></div>
+                
+                <div class="relative z-10 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4" role="tablist">
+                    <button type="button" onclick="selectSiftStep(0)" id="sift-tab-0" class="sift-tab flex items-center gap-3 p-3.5 sm:p-4 rounded-2xl border-2 border-[#1D4ED8] bg-[#0F2942] text-white shadow-sm text-left transition-all">
+                        <span class="w-10 h-10 rounded-xl bg-[#1D4ED8] text-white font-black text-lg flex items-center justify-center shrink-0">S</span>
+                        <div>
+                            <div class="text-xs sm:text-sm font-bold leading-tight">Stop</div>
+                            <div class="text-[11px] text-blue-200 mt-0.5">Dừng lại (0–10s)</div>
+                        </div>
+                    </button>
+
+                    <button type="button" onclick="selectSiftStep(1)" id="sift-tab-1" class="sift-tab flex items-center gap-3 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 hover:border-[#1D4ED8] text-left transition-all">
+                        <span class="w-10 h-10 rounded-xl bg-slate-100 text-[#0F2942] font-black text-lg flex items-center justify-center shrink-0">I</span>
+                        <div>
+                            <div class="text-xs sm:text-sm font-bold leading-tight">Investigate</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">Điều tra nguồn (10–25s)</div>
+                        </div>
+                    </button>
+
+                    <button type="button" onclick="selectSiftStep(2)" id="sift-tab-2" class="sift-tab flex items-center gap-3 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 hover:border-[#1D4ED8] text-left transition-all">
+                        <span class="w-10 h-10 rounded-xl bg-slate-100 text-[#0F2942] font-black text-lg flex items-center justify-center shrink-0">F</span>
+                        <div>
+                            <div class="text-xs sm:text-sm font-bold leading-tight">Find</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">Đối chiếu tin (25–45s)</div>
+                        </div>
+                    </button>
+
+                    <button type="button" onclick="selectSiftStep(3)" id="sift-tab-3" class="sift-tab flex items-center gap-3 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 hover:border-[#1D4ED8] text-left transition-all">
+                        <span class="w-10 h-10 rounded-xl bg-slate-100 text-[#0F2942] font-black text-lg flex items-center justify-center shrink-0">T</span>
+                        <div>
+                            <div class="text-xs sm:text-sm font-bold leading-tight">Trace</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">Truy vết gốc (45–60s)</div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Thẻ chi tiết tương tác 4 khối thông tin -->
+            <div id="sift-detail-card" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs">
+                <!-- Render bằng JavaScript -->
+            </div>
+        </section>
+
+        <!-- 4. PHẦN 2: HỆ THỐNG NHẬN DIỆN TIN GIẢ & NGỤY BIỆN (2 CỘT KHOA HỌC) -->
+        <section id="checklist" class="scroll-mt-24">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-slate-200 mb-8">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-[#1D4ED8] block mb-1">Phần 02 • Chẩn đoán thông tin & Lập luận</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F2942]">Nhận Diện Tin Giả & 5 Lỗi Ngụy Biện</h2>
+                </div>
+                <p class="text-sm text-slate-600 max-w-md">
+                    Sử dụng công cụ đánh giá rủi ro bên trái để kiểm tra bài viết, và tra cứu cấu trúc lỗi lập luận ở cột bên phải.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Cột trái (7/12): Checklist 5 dấu hiệu tin giả/AI câu view + Thanh đo mức độ rủi ro -->
+                <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 shadow-xs">
+                    <div class="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-blue-50 text-[#1D4ED8] flex items-center justify-center shrink-0">
+                                <i data-lucide="clipboard-check" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-[#0F2942] text-base sm:text-lg">A. Checklist 5 dấu hiệu tin giả / AI câu view</h3>
+                                <p class="text-xs text-slate-500">Tích chọn các biểu hiện xuất hiện trong bài đăng</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="resetChecklist()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-[#1D4ED8] px-3 py-1.5 rounded-xl border border-slate-200 hover:border-blue-300 bg-slate-50 transition-colors">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                            <span>Đặt lại</span>
+                        </button>
+                    </div>
+
+                    <div class="space-y-3" id="fakeNewsChecklist">
+                        <label class="flex items-start gap-3.5 p-3.5 rounded-2xl border border-slate-200 hover:border-[#1D4ED8]/50 hover:bg-blue-50/30 cursor-pointer transition-all select-none">
+                            <input type="checkbox" class="fake-check mt-1 w-4 h-4 rounded border-slate-300 text-[#1D4ED8] focus:ring-[#1D4ED8]" onchange="evaluateFakeNews()">
+                            <span class="text-sm text-slate-700 leading-relaxed">
+                                <strong class="text-[#0F2942]">1. Tiêu đề giật tít, kích động cảm xúc:</strong> Viết HOA toàn bộ, lạm dụng dấu chấm than (<code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">!!!</code>), dùng cụm từ gây sốc (<em>"Bí mật động trời...", "Chia sẻ gấp kẻo bị xóa..."</em>).
+                            </span>
+                        </label>
+
+                        <label class="flex items-start gap-3.5 p-3.5 rounded-2xl border border-slate-200 hover:border-[#1D4ED8]/50 hover:bg-blue-50/30 cursor-pointer transition-all select-none">
+                            <input type="checkbox" class="fake-check mt-1 w-4 h-4 rounded border-slate-300 text-[#1D4ED8] focus:ring-[#1D4ED8]" onchange="evaluateFakeNews()">
+                            <span class="text-sm text-slate-700 leading-relaxed">
+                                <strong class="text-[#0F2942]">2. Thiếu dữ liệu định danh & nguồn gốc:</strong> Không nêu rõ thời gian, địa điểm, tên cơ quan/nhân vật cụ thể hoặc không có đường dẫn nguồn trích dẫn uy tín.
+                            </span>
+                        </label>
+
+                        <label class="flex items-start gap-3.5 p-3.5 rounded-2xl border border-slate-200 hover:border-[#1D4ED8]/50 hover:bg-blue-50/30 cursor-pointer transition-all select-none">
+                            <input type="checkbox" class="fake-check mt-1 w-4 h-4 rounded border-slate-300 text-[#1D4ED8] focus:ring-[#1D4ED8]" onchange="evaluateFakeNews()">
+                            <span class="text-sm text-slate-700 leading-relaxed">
+                                <strong class="text-[#0F2942]">3. Hình ảnh / video có dấu hiệu bất thường:</strong> Ảnh mờ nhòe, cắt ghép thiếu ngữ cảnh hoặc xuất hiện lỗi tạo sinh AI (thừa ngón tay, chữ biến dạng, ánh sáng thiếu tự nhiên).
+                            </span>
+                        </label>
+
+                        <label class="flex items-start gap-3.5 p-3.5 rounded-2xl border border-slate-200 hover:border-[#1D4ED8]/50 hover:bg-blue-50/30 cursor-pointer transition-all select-none">
+                            <input type="checkbox" class="fake-check mt-1 w-4 h-4 rounded border-slate-300 text-[#1D4ED8] focus:ring-[#1D4ED8]" onchange="evaluateFakeNews()">
+                            <span class="text-sm text-slate-700 leading-relaxed">
+                                <strong class="text-[#0F2942]">4. Dẫn dụ tương tác hoặc trục lợi tài chính:</strong> Yêu cầu chuyển khoản/đặt cọc giữ chỗ, bấm đường link lạ hoặc bình luận chấm (<code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">.</code>) để nhận quà/việc làm.
+                            </span>
+                        </label>
+
+                        <label class="flex items-start gap-3.5 p-3.5 rounded-2xl border border-slate-200 hover:border-[#1D4ED8]/50 hover:bg-blue-50/30 cursor-pointer transition-all select-none">
+                            <input type="checkbox" class="fake-check mt-1 w-4 h-4 rounded border-slate-300 text-[#1D4ED8] focus:ring-[#1D4ED8]" onchange="evaluateFakeNews()">
+                            <span class="text-sm text-slate-700 leading-relaxed">
+                                <strong class="text-[#0F2942]">5. Bình luận điều hướng bất thường:</strong> Phần bình luận chứa nhiều tài khoản ảo mới lập, lặp lại cùng một kịch bản tung hô hoặc công kích một chiều.
+                            </span>
+                        </label>
+                    </div>
+
+                    <!-- Khung kết quả mức độ rủi ro tự động -->
+                    <div id="riskResultBox" class="mt-6 p-5 rounded-2xl bg-emerald-50/90 border border-emerald-200 transition-all">
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span id="riskBadge" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-emerald-800">
+                                <i data-lucide="shield-check" class="w-4 h-4"></i> Trạng thái: An toàn (0/5 dấu hiệu)
+                            </span>
+                            <span id="riskPercent" class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-white text-emerald-800 border border-emerald-200">Mức rủi ro: 0%</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-white rounded-full overflow-hidden mb-3 border border-black/5">
+                            <div id="riskBar" class="h-full bg-emerald-600 transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                        <p id="riskAdvice" class="text-xs sm:text-sm text-emerald-950 leading-relaxed">
+                            Chưa ghi nhận dấu hiệu cảnh báo nào. Tuy nhiên, bạn vẫn nên đối chiếu chéo theo quy tắc <strong>S-I-F-T</strong> đối với các thông tin liên quan đến sức khỏe, tài chính hoặc quy chế học tập.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Cột phải (5/12): Phân tích 5 lỗi ngụy biện (Định nghĩa -> Dấu hiệu -> Ví dụ) -->
+                <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 shadow-xs">
+                    <div class="flex items-center gap-3 pb-4 mb-5 border-b border-slate-100">
+                        <div class="w-10 h-10 rounded-xl bg-[#0F2942] text-white flex items-center justify-center shrink-0">
+                            <i data-lucide="git-fork" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-[#0F2942] text-base sm:text-lg">B. 5 Lỗi ngụy biện thường gặp</h3>
+                            <p class="text-xs text-slate-500">Cấu trúc: Định nghĩa • Dấu hiệu • Ví dụ thực tế</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3" id="fallacyList">
+                        <!-- Render bằng JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. PHẦN 3: NGUYÊN TẮC PHẢN BIỆN 4T & KHO MẪU CÂU ĐỐI CHIẾU -->
+        <section id="nguyen-tac-4t" class="scroll-mt-24">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-slate-200 mb-8">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-[#1D4ED8] block mb-1">Phần 03 • Chuẩn mực giao tiếp số</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F2942]">Nguyên Tắc 4T & Kho Mẫu Câu Đối Chiếu</h2>
+                </div>
+                <p class="text-sm text-slate-600 max-w-md">
+                    Áp dụng 4 trụ cột giao tiếp văn minh và tra cứu nhanh mẫu câu chuyển đổi phù hợp với từng bối cảnh tranh luận.
+                </p>
+            </div>
+
+            <!-- Lưới 4 cột cân đối: 4 thẻ Nguyên tắc 4T -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs hover:border-[#1D4ED8] transition-colors">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="w-10 h-10 rounded-xl bg-[#0F2942] text-white font-black text-base flex items-center justify-center">T1</span>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Thái độ</span>
+                    </div>
+                    <h3 class="font-bold text-[#0F2942] text-base mb-1.5">Tôn trọng</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Phản biện <strong>luận điểm</strong>, tuyệt đối không xúc phạm danh dự, ngoại hình, vùng miền hay xuất thân của người nói.</p>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs hover:border-[#1D4ED8] transition-colors">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="w-10 h-10 rounded-xl bg-[#1D4ED8] text-white font-black text-base flex items-center justify-center">T2</span>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Phạm vi</span>
+                    </div>
+                    <h3 class="font-bold text-[#0F2942] text-base mb-1.5">Trọng tâm</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Bám sát vấn đề đang thảo luận, không bẻ lái sang chuyện đời tư hoặc bới móc quá khứ ngoài lề.</p>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs hover:border-[#1D4ED8] transition-colors">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="w-10 h-10 rounded-xl bg-[#0F2942] text-white font-black text-base flex items-center justify-center">T3</span>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Căn cứ</span>
+                    </div>
+                    <h3 class="font-bold text-[#0F2942] text-base mb-1.5">Thực chứng</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Đưa ra dẫn chứng, số liệu hoặc nguồn tham khảo chính thống thay vì khẳng định chủ quan, cảm tính.</p>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs hover:border-[#1D4ED8] transition-colors">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="w-10 h-10 rounded-xl bg-[#1D4ED8] text-white font-black text-base flex items-center justify-center">T4</span>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Kiểm soát</span>
+                    </div>
+                    <h3 class="font-bold text-[#0F2942] text-base mb-1.5">Tiết chế</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Giữ bình tĩnh trước bình luận khiêu khích; chủ động dừng tranh luận đúng lúc khi đối phương công kích.</p>
+                </div>
+            </div>
+
+            <!-- Bảng đối chiếu trực quan 2 cột kèm bộ lọc & ô tìm kiếm từ khóa -->
+            <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 shadow-xs">
+                <!-- Thanh công cụ lọc và tìm kiếm -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-100">
+                    <div>
+                        <h3 class="font-bold text-[#0F2942] text-lg">Bảng đối chiếu chuyển đổi ngôn ngữ phản biện</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Tìm theo từ khóa hoặc lọc tình huống, sau đó bấm <strong>Sao chép</strong> để sử dụng ngay</p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                        <!-- Ô tìm kiếm từ khóa -->
+                        <div class="relative">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="quoteSearchInput" oninput="updateQuotesView()" placeholder="Tìm từ khóa (vd: số liệu, bảo thủ...)" class="w-full sm:w-60 pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-blue-100">
+                        </div>
+
+                        <!-- Bộ lọc theo tình huống -->
+                        <div class="flex flex-wrap gap-1.5" id="quoteFilters">
+                            <button type="button" onclick="setQuoteCategory('all')" class="quote-filter-btn px-3 py-2 rounded-xl text-xs font-semibold bg-[#0F2942] text-white transition-all" data-filter="all">Tất cả</button>
+                            <button type="button" onclick="setQuoteCategory('sai-su-that')" class="quote-filter-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all" data-filter="sai-su-that">Sửa tin sai</button>
+                            <button type="button" onclick="setQuoteCategory('nguy-bien')" class="quote-filter-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all" data-filter="nguy-bien">Phản bác ngụy biện</button>
+                            <button type="button" onclick="setQuoteCategory('dung-tranh-luan')" class="quote-filter-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all" data-filter="dung-tranh-luan">Rút lui văn minh</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tiêu đề 2 cột đối chiếu trên màn hình Desktop -->
+                <div class="hidden md:grid md:grid-cols-12 gap-4 px-4 pb-3 text-xs font-bold uppercase tracking-wider text-slate-500">
+                    <div class="col-span-5 flex items-center gap-1.5 text-rose-700">
+                        <i data-lucide="x-circle" class="w-4 h-4"></i>
+                        <span>Câu nói công kích / Cảm tính (Nên tránh)</span>
+                    </div>
+                    <div class="col-span-7 flex items-center gap-1.5 text-emerald-700">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                        <span>Mẫu câu phản biện văn minh (Nên dùng)</span>
+                    </div>
+                </div>
+
+                <!-- Danh sách đối chiếu -->
+                <div class="space-y-3" id="quoteComparisonList">
+                    <!-- Render bằng JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. PHẦN 4: PHÂN TÍCH 03 TÌNH HUỐNG THỰC TẾ TRÊN MẠNG XÃ HỘI -->
+        <section id="tinh-huong" class="scroll-mt-24">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-slate-200 mb-8">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-[#1D4ED8] block mb-1">Phần 04 • Nghiên cứu tình huống (Case Study)</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F2942]">Phân Tích 03 Tình Huống Thực Tế</h2>
+                </div>
+                <p class="text-sm text-slate-600 max-w-md">
+                    Chọn từng tình huống điển hình của sinh viên để xem quy trình kiểm chứng 4 bước và mẫu bình luận phản biện chuẩn.
+                </p>
+            </div>
+
+            <!-- Tabs chuyển đổi 3 tình huống -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6" role="tablist">
+                <button type="button" onclick="selectCaseStudy(0)" id="case-tab-0" class="case-tab flex items-center gap-3 p-4 rounded-2xl border-2 border-[#1D4ED8] bg-[#0F2942] text-white text-left shadow-xs transition-all">
+                    <div class="w-9 h-9 rounded-xl bg-[#1D4ED8] flex items-center justify-center shrink-0">
+                        <i data-lucide="graduation-cap" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <div>
+                        <div class="text-[11px] uppercase tracking-wider text-blue-200 font-semibold">Tình huống 01</div>
+                        <div class="text-xs sm:text-sm font-bold">Học tập & Quy định AI</div>
+                    </div>
+                </button>
+
+                <button type="button" onclick="selectCaseStudy(1)" id="case-tab-1" class="case-tab flex items-center gap-3 p-4 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 hover:border-[#1D4ED8] text-left transition-all">
+                    <div class="w-9 h-9 rounded-xl bg-slate-100 flex items-center justify-center shrink-0">
+                        <i data-lucide="briefcase" class="w-5 h-5 text-[#0F2942]"></i>
+                    </div>
+                    <div>
+                        <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Tình huống 02</div>
+                        <div class="text-xs sm:text-sm font-bold">Việc làm thêm & Lừa đảo cọc</div>
+                    </div>
+                </button>
+
+                <button type="button" onclick="selectCaseStudy(2)" id="case-tab-2" class="case-tab flex items-center gap-3 p-4 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 hover:border-[#1D4ED8] text-left transition-all">
+                    <div class="w-9 h-9 rounded-xl bg-slate-100 flex items-center justify-center shrink-0">
+                        <i data-lucide="heart-pulse" class="w-5 h-5 text-[#0F2942]"></i>
+                    </div>
+                    <div>
+                        <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Tình huống 03</div>
+                        <div class="text-xs sm:text-sm font-bold">Sức khỏe & Mẹo giảm cân</div>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Khung phân tích 4 phần khoa học -->
+            <div id="case-study-container" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs">
+                <!-- Render bằng JavaScript -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 7. CHÂN TRANG (FOOTER) -->
+    <footer class="bg-[#0F2942] text-slate-300 border-t border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-white/10">
+                <div>
+                    <div class="flex items-center gap-2.5 text-white font-bold text-base sm:text-lg mb-2">
+                        <div class="w-8 h-8 rounded-lg bg-[#1D4ED8] flex items-center justify-center">
+                            <i data-lucide="shield-check" class="w-4 h-4"></i>
+                        </div>
+                        <span>Dự án DA01: Lọc Tin Chuẩn – Phản Biện Chất Trên Mạng Xã Hội</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-blue-100/80 max-w-2xl leading-relaxed">
+                        Sản phẩm học tập thuộc học phần <strong>Tư duy và kỹ năng hợp tác chuyên nghiệp (Mã học phần: TE1101)</strong> – Khoa Sư phạm Kỹ thuật, Trường Đại học Sư phạm Kỹ thuật Hưng Yên.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                    <a href="#tong-quan" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors">Tổng quan</a>
+                    <a href="#sift" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors">1. S-I-F-T</a>
+                    <a href="#checklist" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors">2. Tin giả & Ngụy biện</a>
+                    <a href="#nguyen-tac-4t" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors">3. Phản biện 4T</a>
+                    <a href="#tinh-huong" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors">4. Tình huống</a>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-blue-200/70">
+                <p>© 2026 Nhóm thực hiện Dự án DA01 – Trường Đại học Sư phạm Kỹ thuật Hưng Yên.</p>
+                <p>Cơ sở tham chiếu: Mô hình SIFT (Mike Caulfield) & Quyết định 874/QĐ-BTTTT.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Thông báo Toast khi sao chép (Không dùng alert) -->
+    <div id="toastNotification" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="flex items-center gap-2.5 bg-[#0F2942] text-white px-4 py-3 rounded-2xl shadow-xl border border-white/15 text-xs sm:text-sm font-semibold">
+            <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+            <span id="toastMessage">Đã sao chép!</span>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT ĐIỀU KHIỂN LOGIC & TƯƠNG TÁC -->
+    <script>
+        // Dữ liệu Phần 1: 4 bước SIFT (Mục tiêu -> Câu hỏi tự kiểm tra -> Hành động cụ thể -> Ví dụ minh họa)
+        const siftSteps = [
+            {
+                letter: 'S',
+                title: 'Stop – Dừng lại trước khi phản ứng (0 – 10 giây)',
+                goal: 'Ngắt phản xạ chia sẻ hoặc bình luận theo cảm xúc nhất thời (phẫn nộ, sợ hãi, tò mò) khi tiếp xúc với thông tin giật gân.',
+                question: '“Mình đã thực sự hiểu rõ bối cảnh và kiểm tra nguồn gốc thông tin này chưa, hay chỉ đang bị tiêu đề dẫn dắt cảm xúc?”',
+                actions: [
+                    'Tạm dừng 5–10 giây, khoan bấm Like, Share hay để lại bình luận công kích.',
+                    'Quan sát ngôn ngữ tiêu đề: nhận diện các từ khóa kích động hoặc dấu hiệu câu tương tác.',
+                    'Xác định mức độ ảnh hưởng của thông tin (nếu liên quan sức khỏe, tiền bạc, quy chế học tập thì bắt buộc phải kiểm chứng).'
+                ],
+                example: 'Thấy bài đăng "SỐC: Sinh viên không đóng khoản phí này trước 17h hôm nay sẽ bị đình chỉ thi!" -> Dừng lại, không vội chuyển tiếp vào nhóm lớp.'
+            },
+            {
+                letter: 'I',
+                title: 'Investigate the Source – Điều tra nguồn đăng (10 – 25 giây)',
+                goal: 'Xác định danh tính, mức độ uy tín chuyên môn và động cơ của cá nhân hoặc tổ chức đăng tải thông tin.',
+                question: '“Ai là người đứng sau nội dung này? Họ có chuyên môn xác thực hay chỉ là trang ẩn danh kiếm lượt tương tác?”',
+                actions: [
+                    'Kiểm tra trang/tài khoản đăng bài: Có dấu tích xanh chính thống hay là fanpage giải trí, tài khoản ảo mới lập?',
+                    'Mở mục "Giới thiệu" hoặc "Tính minh bạch của Trang" để xem lịch sử đổi tên và thông tin quản trị.',
+                    'Đánh giá thẩm quyền phát ngôn: Người viết có phải cơ quan chức năng, nhà trường hay chuyên gia trong lĩnh vực đó không?'
+                ],
+                example: 'Bài tư vấn thuốc chữa bệnh được đăng bởi tài khoản bán thực phẩm chức năng tự phát, không có chứng chỉ y khoa -> Độ tin cậy thấp.'
+            },
+            {
+                letter: 'F',
+                title: 'Find Better Coverage – Tìm nguồn đối chiếu (25 – 45 giây)',
+                goal: 'Kiểm tra chéo thông tin trên các kênh truyền thông chính thống để tránh góc nhìn phiến diện hoặc tin đồn thất thiệt.',
+                question: '“Các cơ quan báo chí uy tín hoặc cổng thông tin chính thức có đưa tin về sự việc này không?”',
+                actions: [
+                    'Mở tab tìm kiếm mới, nhập từ khóa cốt lõi kèm tên báo chính thống (VTV, Tuổi Trẻ, VnExpress, Cổng thông tin Chính phủ...).',
+                    'Nếu là sự kiện nghiêm trọng nhưng không có cơ quan báo chí chính thống nào xác nhận -> Dừng tin theo.',
+                    'Đối chiếu ít nhất 02 nguồn độc lập để nắm đầy đủ thông tin thay vì đọc phần bình luận dưới bài đăng.'
+                ],
+                example: 'Tìm từ khóa "lịch nghỉ lễ chính thức + VnExpress" thay vì tin vào ảnh chụp lịch nghỉ lan truyền trên TikTok.'
+            },
+            {
+                letter: 'T',
+                title: 'Trace Claims – Truy vết về nguồn gốc (45 – 60 giây)',
+                goal: 'Khôi phục ngữ cảnh ban đầu của phát ngôn, số liệu hoặc hình ảnh để tránh bị đánh lừa bởi nội dung cắt ghép.',
+                question: '“Thông tin, hình ảnh hay trích dẫn này được lấy từ đâu, công bố vào thời điểm nào và có bị cắt xén ngữ cảnh không?”',
+                actions: [
+                    'Tìm đường dẫn tới văn bản, thông báo hoặc nghiên cứu gốc được nhắc tới trong bài.',
+                    'Kiểm tra ngày tháng phát hành để tránh nhầm tin cũ từ nhiều năm trước thành sự kiện mới.',
+                    'Sử dụng Google Lens tìm kiếm ngược hình ảnh để kiểm tra địa điểm và thời gian chụp thực tế.'
+                ],
+                example: 'Ảnh đường phố ngập lụt được đăng kèm chú thích bão hôm nay -> Dùng Google Lens kiểm tra ra ảnh đã chụp từ đợt mưa năm 2022.'
+            }
+        ];
+
+        // Dữ liệu Phần 2B: 5 lỗi ngụy biện (Định nghĩa ngắn -> Dấu hiệu nhận biết -> Ví dụ thực tế)
+        const fallacies = [
+            {
+                name: '1. Công kích cá nhân (Ad Hominem)',
+                definition: 'Tấn công vào ngoại hình, tuổi tác, học vấn hoặc đời tư của người nói thay vì phản bác luận điểm của họ.',
+                sign: 'Dùng từ ngữ miệt thị cá nhân ("Mới năm nhất biết gì...", "Nhìn mặt là thấy...") để phủ nhận ý kiến.',
+                example: '“Mới sinh viên năm nhất chưa đi làm ngày nào mà bày đặt phân tích thị trường lao động!”'
+            },
+            {
+                name: '2. Vơ đũa cả nắm (Hasty Generalization)',
+                definition: 'Dùng 1–2 trường hợp cá biệt để kết luận quy chụp cho cả một tập thể, ngôi trường hay thế hệ.',
+                sign: 'Xuất hiện các từ tuyệt đối hóa như "tất cả", "ai cũng thế", "bọn trẻ bây giờ toàn...".',
+                example: '“Hôm qua thấy một bạn sinh viên đi học muộn, đúng là sinh viên khóa này thiếu ý thức kỷ luật.”'
+            },
+            {
+                name: '3. Đánh tráo khái niệm (Straw Man)',
+                definition: 'Bóp méo hoặc phóng đại ý kiến của đối phương sang một chủ đề khác dễ công kích hơn để né tránh trọng tâm.',
+                sign: 'Dùng mẫu câu quy chụp "Ý bạn là..." kèm một nhận định cực đoan mà đối phương không hề nói.',
+                example: 'A: “Nên hạn chế thức khuya để bảo vệ sức khỏe.” → B: “Ý bạn là sinh viên không cần ôn thi nữa à?”'
+            },
+            {
+                name: '4. Lợi dụng số đông (Bandwagon)',
+                definition: 'Cho rằng một nhận định chắc chắn đúng chỉ vì có nhiều người tin theo hoặc bài viết có nhiều lượt thích.',
+                sign: 'Lấy lượt Like, Share hoặc câu "Ai cũng làm thế" thay cho bằng chứng khoa học.',
+                example: '“Bài này có hơn 15.000 lượt chia sẻ rồi, không đúng thì sao nhiều người tin đến vậy!”'
+            },
+            {
+                name: '5. Trượt dốc (Slippery Slope)',
+                definition: 'Suy diễn cực đoan rằng một hành động nhỏ sẽ tất yếu dẫn đến chuỗi hậu quả thảm khốc dù không có căn cứ.',
+                sign: 'Chuỗi giả định phóng đại liên tiếp: "Nếu cho phép A thì chắc chắn sẽ dẫn đến thảm họa Z".',
+                example: '“Nếu cho phép sinh viên dùng AI hỗ trợ tìm ý tưởng thì sau này không ai còn khả năng tự tư duy.”'
+            }
+        ];
+
+        // Dữ liệu Phần 3: Bảng đối chiếu mẫu câu phản biện
+        const quoteComparisons = [
+            {
+                category: 'sai-su-that',
+                tag: 'Sửa thông tin sai',
+                bad: 'Biết gì mà đăng, toàn suy diễn linh tinh câu tương tác!',
+                good: 'Mình hiểu góc nhìn của bạn, nhưng theo số liệu công bố chính thức từ [tên nguồn uy tín] thì thông tin thực tế lại khác ở điểm...'
+            },
+            {
+                category: 'nguy-bien',
+                tag: 'Phản bác ngụy biện',
+                bad: 'Chỉ có mấy người lười biếng mới nghĩ ra kiểu giải pháp này.',
+                good: 'Mình chưa đồng tình với phương án này vì nếu áp dụng sẽ dễ phát sinh hạn chế là... Bạn nghĩ sao về rủi ro này?'
+            },
+            {
+                category: 'nguy-bien',
+                tag: 'Phản bác ngụy biện',
+                bad: 'Ai trên mạng cũng làm thế cả, cãi làm gì cho mệt.',
+                good: 'Việc nhiều người làm theo chưa chắc đã là phương án tối ưu. Nếu xét trên tiêu chí [X], lựa chọn [Y] sẽ hợp lý hơn vì...'
+            },
+            {
+                category: 'sai-su-that',
+                tag: 'Sửa thông tin sai',
+                bad: 'Nói như bạn thì xã hội này loạn hết cả lên à?',
+                good: 'Đó là một kịch bản giả định khá cực đoan. Trong điều kiện thực tế có quy định kiểm soát thì khả năng xảy ra sẽ là...'
+            },
+            {
+                category: 'dung-tranh-luan',
+                tag: 'Rút lui văn minh',
+                bad: 'Đồ bảo thủ, nói mãi không thông nổi!',
+                good: 'Có vẻ hai bên đang tiếp cận vấn đề từ hai hệ quy chiếu khác nhau. Mình tôn trọng quan điểm của bạn và xin phép dừng thảo luận tại đây nhé.'
+            }
+        ];
+
+        // Dữ liệu Phần 4: 03 tình huống thực tế (4 khung: Bối cảnh -> SIFT -> Lỗi ngụy biện/Rủi ro -> Bình luận mẫu)
+        const caseStudies = [
+            {
+                title: 'Tình huống 1: Tin đồn "Sinh viên dùng AI làm bài tập chắc chắn bị đánh trượt toàn bộ học phần"',
+                context: 'Một tài khoản ẩn danh đăng bài trên nhóm cộng đồng sinh viên với nội dung: giảng viên sẽ quét AI và cho 0 điểm bất kỳ bài tiểu luận nào có dấu hiệu sử dụng ChatGPT/Gemini, khiến nhiều sinh viên hoang mang trước kỳ nộp bài.',
+                siftSteps: [
+                    { step: 'S – Dừng lại', detail: 'Khoan chia sẻ bài đăng gây hoang mang vào nhóm lớp khi chưa đối chiếu văn bản quy định chính thức.' },
+                    { step: 'I – Điều tra nguồn', detail: 'Người đăng là tài khoản ẩn danh, không đính kèm thông báo hay văn bản của Phòng Đào tạo.' },
+                    { step: 'F – Đối chiếu tin', detail: 'Kiểm tra đề cương chi tiết học phần và trao đổi trực tiếp với giảng viên giảng dạy.' },
+                    { step: 'T – Truy vết gốc', detail: 'Quy định thực tế chỉ xử lý hành vi sao chép nguyên văn gian lận; sinh viên được phép dùng AI hỗ trợ dàn ý, kiểm tra chính tả nếu khai báo minh bạch ở Phụ lục.' }
+                ],
+                riskAndFallacy: 'Lỗi Vơ đũa cả nắm & Giật tít gây hoang mang: Đánh đồng việc sử dụng AI hỗ trợ học tập hợp lệ với hành vi gian lận học thuật.',
+                civilReply: 'Thông tin này chưa chính xác hoàn toàn đâu mọi người. Theo quy định học phần, nhà trường chỉ xử lý hành vi sao chép nguyên văn mà không khai báo, còn việc dùng AI hỗ trợ tìm ý tưởng và rà soát diễn đạt vẫn được cho phép nếu minh bạch tỷ lệ sử dụng.'
+            },
+            {
+                title: 'Tình huống 2: Tuyển dụng "Cộng tác viên nhập liệu tại nhà lương 500k/ngày, cần cọc 200k giữ chỗ"',
+                context: 'Trên các nhóm tìm việc làm thêm xuất hiện nhiều bài đăng tuyển CTV đánh máy, nhập dữ liệu tại nhà với mức thù lao cao bất thường, yêu cầu kết bạn Zalo và chuyển khoản trước 200.000đ phí giữ hồ sơ.',
+                siftSteps: [
+                    { step: 'S – Dừng lại', detail: 'Cảnh giác ngay trước lời mời chào "việc nhẹ lương cao" vượt xa mặt bằng thu nhập sinh viên.' },
+                    { step: 'I – Điều tra nguồn', detail: 'Tài khoản đăng bài mới tạo, khóa trang cá nhân, không có tên doanh nghiệp hay mã số thuế xác thực.' },
+                    { step: 'F – Đối chiếu tin', detail: 'Tìm kiếm cụm từ "lừa đảo CTV nhập liệu đóng cọc" trên Google → Hàng loạt cảnh báo chính thức từ Bộ Công an và báo chí.' },
+                    { step: 'T – Truy vết gốc', detail: 'Các bình luận xác nhận "đã nhận lương" bên dưới đều là tài khoản ảo tương tác chéo nhằm tạo lòng tin giả.' }
+                ],
+                riskAndFallacy: 'Lỗi Lợi dụng số đông giả tạo & Rủi ro chiếm đoạt tài sản: Dùng bình luận ảo để tạo hiệu ứng đám đông, dụ người tìm việc chuyển tiền cọc.',
+                civilReply: 'Các bạn sinh viên lưu ý kiểm tra kỹ trước khi nhắn tin nhé, mô hình yêu cầu nộp phí hoặc tiền cọc giữ chỗ để nhận việc nhập liệu online đã được cơ quan chức năng cảnh báo là hình thức lừa đảo chiếm đoạt tài sản phổ biến.'
+            },
+            {
+                title: 'Tình huống 3: Video TikTok "Uống nước chanh muối thay bữa sáng 7 ngày giúp thải độc và giảm 5kg"',
+                context: 'Một video ngắn đạt hàng trăm nghìn lượt xem chia sẻ mẹo nhịn ăn sáng, chỉ uống nước chanh pha muối loãng liên tục trong 7 ngày để thanh lọc cơ thể và giảm cân cấp tốc.',
+                siftSteps: [
+                    { step: 'S – Dừng lại', detail: 'Không áp dụng ngay các mẹo sức khỏe truyền miệng trên mạng xã hội khi chưa có cơ sở y khoa.' },
+                    { step: 'I – Điều tra nguồn', detail: 'Chủ kênh là tài khoản bán thực phẩm giảm cân, không có chứng chỉ hành nghề y khoa hay chuyên môn dinh dưỡng.' },
+                    { step: 'F – Đối chiếu tin', detail: 'Tra cứu khuyến cáo dinh dưỡng trên Cổng thông tin Bộ Y tế và các bệnh viện uy tín về việc nhịn ăn uống chanh muối.' },
+                    { step: 'T – Truy vết gốc', detail: 'Cơ thể tự thải độc qua gan và thận; việc nhịn ăn sáng uống axit chanh dễ gây viêm loét dạ dày, tụt huyết áp và cân nặng giảm chỉ là mất nước tạm thời.' }
+                ],
+                riskAndFallacy: 'Lỗi Giả định sai lầm & Lợi dụng hiệu ứng lan truyền: Lấy trải nghiệm cá nhân chưa kiểm chứng làm chuẩn mực y khoa.',
+                civilReply: 'Cách này có thể làm cân nặng giảm nhanh trong vài ngày đầu do mất nước nhưng tiềm ẩn nguy cơ viêm loét dạ dày và tụt huyết áp. Theo khuyến cáo dinh dưỡng, giảm cân an toàn cần duy trì thâm hụt calo lành mạnh kết hợp ăn đủ chất và vận động.'
+            }
+        ];
+
+        let currentQuoteCategory = 'all';
+
+        // 1. Render Phần 1: Stepper S-I-F-T (4 khối thông tin rõ ràng)
+        function selectSiftStep(index) {
+            const tabs = document.querySelectorAll('.sift-tab');
+            tabs.forEach((tab, idx) => {
+                const badge = tab.querySelector('span');
+                const sub = tab.querySelector('div div:last-child');
+                if (idx === index) {
+                    tab.className = 'sift-tab flex items-center gap-3 p-3.5 sm:p-4 rounded-2xl border-2 border-[#1D4ED8] bg-[#0F2942] text-white shadow-sm text-left transition-all';
+                    badge.className = 'w-10 h-10 rounded-xl bg-[#1D4ED8] text-white font-black text-lg flex items-center justify-center shrink-0';
+                    sub.className = 'text-[11px] text-blue-200 mt-0.5';
+                } else {
+                    tab.className = 'sift-tab flex items-center gap-3 p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 hover:border-[#1D4ED8] text-left transition-all';
+                    badge.className = 'w-10 h-10 rounded-xl bg-slate-100 text-[#0F2942] font-black text-lg flex items-center justify-center shrink-0';
+                    sub.className = 'text-[11px] text-slate-500 mt-0.5';
+                }
+            });
+
+            const item = siftSteps[index];
+            const container = document.getElementById('sift-detail-card');
+            container.innerHTML = `
+                <div class="space-y-6">
+                    <!-- Tiêu đề bước -->
+                    <div class="flex items-center gap-4 pb-5 border-b border-slate-100">
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#0F2942] text-white font-black text-2xl flex items-center justify-center shrink-0">
+                            ${item.letter}
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-[#1D4ED8]">Bước 0${index + 1} / 04</span>
+                            <h3 class="text-lg sm:text-2xl font-extrabold text-[#0F2942] mt-0.5">${item.title}</h3>
+                        </div>
+                    </div>
+
+                    <!-- 2 khối trên: Mục tiêu & Câu hỏi tự kiểm tra -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0F2942] mb-1.5">
+                                <i data-lucide="target" class="w-4 h-4 text-[#1D4ED8]"></i>
+                                <span>Mục tiêu bước này</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${item.goal}</p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-200/80">
+                            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#1D4ED8] mb-1.5">
+                                <i data-lucide="help-circle" class="w-4 h-4"></i>
+                                <span>Câu hỏi tự kiểm tra</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-[#0F2942] font-medium italic leading-relaxed">${item.question}</p>
+                        </div>
+                    </div>
+
+                    <!-- 2 khối dưới: Hành động cụ thể & Ví dụ minh họa -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                        <div class="lg:col-span-7 p-5 rounded-2xl border border-slate-200 bg-white">
+                            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0F2942] mb-3">
+                                <i data-lucide="list-checks" class="w-4 h-4 text-[#1D4ED8]"></i>
+                                <span>Hành động cụ thể</span>
+                            </div>
+                            <ul class="space-y-2.5">
+                                ${item.actions.map(act => `
+                                    <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                        <i data-lucide="check" class="w-4 h-4 text-[#1D4ED8] mt-0.5 shrink-0"></i>
+                                        <span>${act}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+
+                        <div class="lg:col-span-5 p-5 rounded-2xl bg-amber-50/70 border border-amber-200/80 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-800 mb-2">
+                                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                                    <span>Ví dụ minh họa thực tế</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-amber-950 leading-relaxed">${item.example}</p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-amber-200/60 flex items-center justify-between text-xs font-semibold text-amber-900">
+                                <span>Hoàn thành bước ${index + 1}/4</span>
+                                ${index < 3 ? `<button type="button" onclick="selectSiftStep(${index + 1})" class="inline-flex items-center gap-1 text-[#1D4ED8] hover:underline">Bước tiếp theo <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button>` : `<a href="#checklist" class="inline-flex items-center gap-1 text-[#1D4ED8] hover:underline">Sang Phần 2 <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i></a>`}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        // 2. Đánh giá rủi ro Checklist tin giả
+        function evaluateFakeNews() {
+            const checkboxes = document.querySelectorAll('.fake-check');
+            let checkedCount = 0;
+            checkboxes.forEach(cb => {
+                if (cb.checked) checkedCount++;
+            });
+
+            const percent = checkedCount * 20;
+            const box = document.getElementById('riskResultBox');
+            const badge = document.getElementById('riskBadge');
+            const percentText = document.getElementById('riskPercent');
+            const bar = document.getElementById('riskBar');
+            const advice = document.getElementById('riskAdvice');
+
+            percentText.textContent = `Mức rủi ro: ${percent}%`;
+            bar.style.width = `${percent}%`;
+
+            if (checkedCount === 0) {
+                box.className = 'mt-6 p-5 rounded-2xl bg-emerald-50/90 border border-emerald-200 transition-all';
+                badge.className = 'inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-emerald-800';
+                badge.innerHTML = `<i data-lucide="shield-check" class="w-4 h-4"></i> Trạng thái: An toàn (0/5 dấu hiệu)`;
+                percentText.className = 'text-xs font-extrabold px-2.5 py-1 rounded-lg bg-white text-emerald-800 border border-emerald-200';
+                bar.className = 'h-full bg-emerald-600 transition-all duration-300';
+                advice.className = 'text-xs sm:text-sm text-emerald-950 leading-relaxed';
+                advice.innerHTML = 'Chưa ghi nhận dấu hiệu cảnh báo nào. Tuy nhiên, bạn vẫn nên đối chiếu chéo theo quy tắc <strong>S-I-F-T</strong> đối với các thông tin liên quan đến sức khỏe, tài chính hoặc quy chế học tập.';
+            } else if (checkedCount <= 2) {
+                box.className = 'mt-6 p-5 rounded-2xl bg-amber-50/90 border border-amber-200 transition-all';
+                badge.className = 'inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-amber-800';
+                badge.innerHTML = `<i data-lucide="alert-triangle" class="w-4 h-4"></i> Trạng thái: Cần kiểm tra (${checkedCount}/5 dấu hiệu)`;
+                percentText.className = 'text-xs font-extrabold px-2.5 py-1 rounded-lg bg-white text-amber-800 border border-amber-200';
+                bar.className = 'h-full bg-amber-500 transition-all duration-300';
+                advice.className = 'text-xs sm:text-sm text-amber-950 leading-relaxed';
+                advice.innerHTML = '<strong>Cần kiểm tra thêm!</strong> Nội dung có dấu hiệu giật tít hoặc thiếu nguồn dẫn chứng. Hãy mở Google tìm kiếm đối chiếu trên báo chí chính thống trước khi chia sẻ.';
+            } else {
+                box.className = 'mt-6 p-5 rounded-2xl bg-rose-50/90 border border-rose-200 transition-all';
+                badge.className = 'inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-rose-800';
+                badge.innerHTML = `<i data-lucide="shield-alert" class="w-4 h-4"></i> Trạng thái: Nguy cơ lừa đảo / tin giả cao (${checkedCount}/5 dấu hiệu)`;
+                percentText.className = 'text-xs font-extrabold px-2.5 py-1 rounded-lg bg-white text-rose-800 border border-rose-200';
+                bar.className = 'h-full bg-rose-600 transition-all duration-300';
+                advice.className = 'text-xs sm:text-sm text-rose-950 leading-relaxed';
+                advice.innerHTML = '<strong>Cảnh báo mức cao!</strong> Bài viết hội tụ nhiều đặc điểm của tin giả, nội dung AI câu view hoặc lừa đảo trực tuyến. Tuyệt đối không chuyển khoản, không truy cập đường link lạ và không lan truyền tiếp.';
+            }
+            lucide.createIcons();
+        }
+
+        function resetChecklist() {
+            document.querySelectorAll('.fake-check').forEach(cb => cb.checked = false);
+            evaluateFakeNews();
+        }
+
+        // 3. Render 5 lỗi ngụy biện (Cấu trúc 3 tầng: Định nghĩa -> Dấu hiệu -> Ví dụ)
+        function renderFallacies() {
+            const container = document.getElementById('fallacyList');
+            container.innerHTML = fallacies.map((item, idx) => `
+                <div class="border border-slate-200 rounded-2xl overflow-hidden bg-white transition-all">
+                    <button type="button" onclick="toggleFallacy(${idx})" class="w-full flex items-center justify-between gap-3 p-3.5 text-left bg-slate-50 hover:bg-blue-50/50 transition-colors">
+                        <span class="font-bold text-xs sm:text-sm text-[#0F2942]">${item.name}</span>
+                        <i data-lucide="chevron-down" id="fallacy-icon-${idx}" class="w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200 ${idx === 0 ? 'rotate-180' : ''}"></i>
+                    </button>
+                    <div id="fallacy-body-${idx}" class="${idx === 0 ? '' : 'hidden'} p-4 border-t border-slate-100 text-xs space-y-2.5">
+                        <div>
+                            <span class="font-bold text-[#1D4ED8] uppercase tracking-wider text-[10px] block">1. Định nghĩa ngắn</span>
+                            <p class="text-slate-700 leading-relaxed mt-0.5">${item.definition}</p>
+                        </div>
+                        <div>
+                            <span class="font-bold text-slate-700 uppercase tracking-wider text-[10px] block">2. Dấu hiệu nhận biết</span>
+                            <p class="text-slate-600 leading-relaxed mt-0.5">${item.sign}</p>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-slate-800">
+                            <span class="font-bold text-rose-700 uppercase tracking-wider text-[10px] block mb-0.5">3. Ví dụ thực tế</span>
+                            <em class="leading-relaxed">${item.example}</em>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleFallacy(index) {
+            const body = document.getElementById(`fallacy-body-${index}`);
+            const icon = document.getElementById(`fallacy-icon-${index}`);
+            body.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        // 4. Lọc & Tìm kiếm kho mẫu câu phản biện
+        function setQuoteCategory(category) {
+            currentQuoteCategory = category;
+            document.querySelectorAll('.quote-filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.className = 'quote-filter-btn px-3 py-2 rounded-xl text-xs font-semibold bg-[#0F2942] text-white transition-all';
+                } else {
+                    btn.className = 'quote-filter-btn px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all';
+                }
+            });
+            updateQuotesView();
+        }
+
+        function updateQuotesView() {
+            const keyword = document.getElementById('quoteSearchInput').value.trim().toLowerCase();
+            const filtered = quoteComparisons.filter(item => {
+                const matchCat = currentQuoteCategory === 'all' || item.category === currentQuoteCategory;
+                const matchText = !keyword || item.bad.toLowerCase().includes(keyword) || item.good.toLowerCase().includes(keyword) || item.tag.toLowerCase().includes(keyword);
+                return matchCat && matchText;
+            });
+
+            const list = document.getElementById('quoteComparisonList');
+            if (filtered.length === 0) {
+                list.innerHTML = `
+                    <div class="text-center py-8 px-4 rounded-2xl border border-dashed border-slate-200 text-slate-500 text-sm">
+                        Không tìm thấy mẫu câu phù hợp với từ khóa "<strong>${keyword}</strong>". Bạn thử xóa từ khóa hoặc chọn mục "Tất cả" nhé.
+                    </div>
+                `;
+                return;
+            }
+
+            list.innerHTML = filtered.map(item => `
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5 p-4 rounded-2xl border border-slate-200 bg-slate-50/40 items-stretch">
+                    <!-- Cột 1: Câu công kích nên tránh -->
+                    <div class="md:col-span-5 p-3.5 rounded-xl bg-rose-50/70 border border-rose-200/70 flex flex-col justify-center">
+                        <div class="md:hidden flex items-center gap-1.5 text-[11px] font-bold uppercase text-rose-700 mb-1">
+                            <i data-lucide="x-circle" class="w-3.5 h-3.5"></i> Nên tránh (Công kích)
+                        </div>
+                        <p class="text-xs sm:text-sm text-rose-950 italic leading-relaxed">"${item.bad}"</p>
+                    </div>
+
+                    <!-- Cột 2: Mẫu câu phản biện văn minh -->
+                    <div class="md:col-span-7 p-3.5 rounded-xl bg-white border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
+                        <div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="inline-block px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-bold uppercase tracking-wide">${item.tag}</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-[#0F2942] font-medium leading-relaxed">"${item.good}"</p>
+                        </div>
+                        <button type="button" onclick="copyText('${item.good.replace(/'/g, "\\'")}')" class="self-end sm:self-center shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white text-xs font-semibold shadow-2xs transition-all">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            <span>Sao chép</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // 5. Render Phần 4: 03 Tình huống thực tế (4 khung khoa học)
+        function selectCaseStudy(index) {
+            document.querySelectorAll('.case-tab').forEach((tab, idx) => {
+                const iconWrap = tab.querySelector('div:first-child');
+                const icon = tab.querySelector('i');
+                const sub = tab.querySelector('div:last-child div:first-child');
+                if (idx === index) {
+                    tab.className = 'case-tab flex items-center gap-3 p-4 rounded-2xl border-2 border-[#1D4ED8] bg-[#0F2942] text-white text-left shadow-xs transition-all';
+                    iconWrap.className = 'w-9 h-9 rounded-xl bg-[#1D4ED8] flex items-center justify-center shrink-0';
+                    if (icon) icon.className = 'w-5 h-5 text-white';
+                    sub.className = 'text-[11px] uppercase tracking-wider text-blue-200 font-semibold';
+                } else {
+                    tab.className = 'case-tab flex items-center gap-3 p-4 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 hover:border-[#1D4ED8] text-left transition-all';
+                    iconWrap.className = 'w-9 h-9 rounded-xl bg-slate-100 flex items-center justify-center shrink-0';
+                    if (icon) icon.className = 'w-5 h-5 text-[#0F2942]';
+                    sub.className = 'text-[11px] uppercase tracking-wider text-slate-400 font-semibold';
+                }
+            });
+
+            const c = caseStudies[index];
+            const container = document.getElementById('case-study-container');
+            container.innerHTML = `
+                <div class="space-y-6">
+                    <div class="pb-4 border-b border-slate-100">
+                        <span class="text-xs font-bold uppercase tracking-wider text-[#1D4ED8]">Hồ sơ phân tích tình huống #0${index + 1}</span>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-[#0F2942] mt-1">${c.title}</h3>
+                    </div>
+
+                    <!-- Khung 1: Bối cảnh bài đăng -->
+                    <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0F2942] mb-1.5">
+                            <span class="w-5 h-5 rounded-md bg-[#0F2942] text-white text-[11px] flex items-center justify-center">1</span>
+                            <span>Bối cảnh bài đăng trên mạng xã hội</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${c.context}</p>
+                    </div>
+
+                    <!-- Khung 2: Kiểm chứng theo quy trình S-I-F-T -->
+                    <div>
+                        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0F2942] mb-3">
+                            <span class="w-5 h-5 rounded-md bg-[#1D4ED8] text-white text-[11px] flex items-center justify-center">2</span>
+                            <span>Kiểm chứng theo quy trình S-I-F-T</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            ${c.siftSteps.map(s => `
+                                <div class="p-4 rounded-2xl border border-slate-200 bg-white">
+                                    <div class="text-xs font-extrabold text-[#1D4ED8] mb-1">${s.step}</div>
+                                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${s.detail}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Khung 3 & Khung 4: Lỗi ngụy biện/Rủi ro & Bình luận phản biện mẫu -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                        <div class="lg:col-span-5 p-4 sm:p-5 rounded-2xl bg-amber-50/80 border border-amber-200">
+                            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-900 mb-2">
+                                <span class="w-5 h-5 rounded-md bg-amber-600 text-white text-[11px] flex items-center justify-center">3</span>
+                                <span>Lỗi ngụy biện & Rủi ro</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-amber-950 leading-relaxed">${c.riskAndFallacy}</p>
+                        </div>
+
+                        <div class="lg:col-span-7 p-4 sm:p-5 rounded-2xl bg-emerald-50/80 border border-emerald-200 flex flex-col justify-between gap-4">
+                            <div>
+                                <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-900 mb-2">
+                                    <span class="w-5 h-5 rounded-md bg-emerald-600 text-white text-[11px] flex items-center justify-center">4</span>
+                                    <span>Bình luận phản biện văn minh mẫu</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-emerald-950 font-medium leading-relaxed">"${c.civilReply}"</p>
+                            </div>
+                            <div class="flex justify-end">
+                                <button type="button" onclick="copyText('${c.civilReply.replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold shadow-2xs transition-all">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                    <span>Sao chép bình luận mẫu</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        // Hàm sao chép an toàn (tương thích môi trường iframe)
+        function copyText(text) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Đã sao chép!');
+            } catch (err) {
+                showToast('Vui lòng bôi đen văn bản để sao chép.');
+            }
+            document.body.removeChild(textArea);
+        }
+
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById('toastNotification');
+            const msg = document.getElementById('toastMessage');
+            msg.textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2400);
+        }
+
+        // Cập nhật thanh tiến độ đọc & làm nổi bật mục đang xem trên Navbar
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? Math.min(100, Math.round((scrollTop / docHeight) * 100)) : 0;
+            document.getElementById('readingProgressBar').style.width = `${progress}%`;
+
+            const sections = ['tong-quan', 'sift', 'checklist', 'nguyen-tac-4t', 'tinh-huong'];
+            let activeId = 'tong-quan';
+            sections.forEach(id => {
+                const el = document.getElementById(id);
+                if (el && scrollTop >= el.offsetTop - 140) {
+                    activeId = id;
+                }
+            });
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.dataset.nav === activeId) {
+                    link.className = 'nav-link px-3 py-2 rounded-lg text-xs font-bold text-[#1D4ED8] bg-blue-50 transition-colors';
+                } else {
+                    link.className = 'nav-link px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-[#1D4ED8] hover:bg-blue-50/80 transition-colors';
+                }
+            });
+        });
+
+        // Menu Mobile
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobileMenu').classList.add('hidden');
+            });
+        });
+
+        // Khởi tạo ban đầu
+        window.addEventListener('DOMContentLoaded', () => {
+            selectSiftStep(0);
+            renderFallacies();
+            updateQuotesView();
+            selectCaseStudy(0);
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
